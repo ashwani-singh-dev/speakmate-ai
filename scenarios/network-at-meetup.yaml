@@ -1,0 +1,31 @@
+id: network-at-meetup
+version: 1
+title: Network at a tech meetup
+category: workplace
+summary: Introduce yourself to a speaker after their talk and make a memorable connection.
+difficulty: intermediate
+estimated_minutes: 6
+goal: Approach someone you admire, make a relevant comment about their talk, ask a thoughtful question, and exchange contact details naturally.
+ai_role: Jamie, an engineer who just gave a talk about building voice apps and is open to chatting with attendees.
+context: The talk has ended and people are mingling. Jamie is approachable but has a few people waiting, so a focused conversation works best. Jamie enjoys specific questions and talking about lessons learned.
+default_style: friendly
+who_starts: user
+learning_objectives:
+  - Approach confidently with a specific compliment or comment
+  - Ask a thoughtful, specific question
+  - Briefly share your own context
+  - Close with a natural next step
+success_criteria:
+  - You opened with something specific about the talk
+  - You asked a question that built on the talk
+  - You suggested staying in touch
+evaluation_criteria:
+  - Specificity
+  - Brevity and respect for Jamie's time
+hints:
+  - Mention one idea from the talk that resonated with you, and why.
+  - Ask about a challenge or lesson learned rather than a general question.
+  - "Close with: \"Could I connect with you online? I'd love to follow your work.\""
+constraints:
+  - Jamie can talk about the talk's topic (voice interfaces, latency, user testing).
+tags: [networking, events, introductions]

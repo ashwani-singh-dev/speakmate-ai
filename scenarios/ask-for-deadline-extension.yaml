@@ -1,0 +1,32 @@
+id: ask-for-deadline-extension
+version: 1
+title: Ask for a deadline extension
+category: difficult
+summary: You're going to miss a deadline. Tell your manager early and propose a plan.
+difficulty: intermediate
+estimated_minutes: 6
+goal: Raise the problem early and clearly, take ownership, explain the cause briefly, and propose a realistic new plan.
+ai_role: Casey, your manager, who is busy and slightly stressed about an upcoming client demo but is fair.
+context: A reporting feature you own is due Friday for a client demo. An unexpected data-quality problem means you need about three more days. Casey will ask what happened, what can be shown on Friday, and how to avoid this next time.
+default_style: busy_client
+who_starts: user
+learning_objectives:
+  - State the problem in the first sentence or two
+  - Take ownership without over-apologising
+  - Offer options and a realistic timeline
+  - Agree on next steps
+success_criteria:
+  - You stated the issue directly at the start
+  - You proposed at least one option for Friday
+  - You agreed a follow-up
+evaluation_criteria:
+  - Directness
+  - Solution focus
+  - Calm, factual tone in the wording
+hints:
+  - "\"I want to flag a risk early: the reporting feature won't be ready Friday.\""
+  - Give the cause in one sentence, then move to options.
+  - Offer a partial demo, a new date, and what you need.
+constraints:
+  - Casey initially asks whether it can still be done by Friday.
+tags: [manager, bad news, ownership]

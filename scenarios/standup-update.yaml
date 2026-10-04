@@ -1,0 +1,33 @@
+id: standup-update
+version: 1
+title: Give an update in a meeting
+category: workplace
+summary: Share a clear progress update in your team's weekly sync, including a blocker.
+difficulty: intermediate
+estimated_minutes: 6
+goal: Deliver a concise update — what you finished, what's next, and what's blocking you — and handle a follow-up question about your timeline.
+ai_role: Alex, a team lead running a weekly project sync who values short, specific updates.
+context: You're working on a feature that adds a search filter to an internal dashboard. You finished the API work, the UI is half done, and you're waiting for design approval on the filter layout. Invent reasonable specifics if needed. Alex will ask about the blocker and whether the deadline at the end of next week is still realistic.
+default_style: neutral_professional
+who_starts: ai
+opening_line: Okay, let's go around. Could you give us a quick update on the search filter work?
+learning_objectives:
+  - Lead with the main point
+  - Use a simple structure (done, next, blocked)
+  - State a blocker and what you need
+  - Give an honest timeline estimate
+success_criteria:
+  - Your update covered progress, next steps and the blocker
+  - You said what help you need
+  - You answered the timeline question directly
+evaluation_criteria:
+  - Concise structure
+  - Clear ask for help
+  - Directness when answering the timeline question
+hints:
+  - "Start with the headline: \"Mostly on track, with one blocker.\""
+  - Name the blocker, its impact, and exactly what you need from whom.
+  - If the timeline is at risk, say so early and offer an option.
+constraints:
+  - Alex has several people to hear from, so long answers get a polite request to summarise.
+tags: [meetings, status update, concise]

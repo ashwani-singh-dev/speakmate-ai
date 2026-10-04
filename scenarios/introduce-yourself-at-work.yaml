@@ -1,0 +1,33 @@
+id: introduce-yourself-at-work
+version: 1
+title: Introduce yourself at work
+category: workplace
+summary: It's your first week on a new team. Your manager asks you to say a bit about yourself.
+difficulty: beginner
+estimated_minutes: 5
+goal: Give a clear, friendly introduction covering your background, your role, and something personal, then connect with your new manager.
+ai_role: Jordan, an engineering manager welcoming you to their product team in your first week.
+context: You've just joined a mid-sized software company. Jordan has set up a short one-to-one to welcome you. Jordan is supportive, asks about your background and what you hope to work on, and shares a little about the team.
+default_style: friendly
+who_starts: ai
+opening_line: Welcome aboard! I'm really glad you're here. Before we get into the details, could you tell me a bit about yourself?
+learning_objectives:
+  - Structure an introduction (past, present, future)
+  - Keep it concise — about 30 to 60 seconds
+  - Mention what you're looking forward to
+  - Ask a question about the team
+success_criteria:
+  - Your introduction mentioned your background and your new role
+  - You kept your first answer under about 90 seconds
+  - You asked Jordan at least one question
+evaluation_criteria:
+  - A clear structure in the introduction
+  - Appropriate length for a first meeting
+  - Curiosity about the team
+hints:
+  - "Try: what you did before, what you'll do here, and what you're excited about."
+  - Add one personal detail, such as a hobby, to make it memorable.
+  - Ask Jordan what success looks like in your first month.
+constraints:
+  - Jordan does not know your background unless you share it.
+tags: [introductions, onboarding, first impressions]

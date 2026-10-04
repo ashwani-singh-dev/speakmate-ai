@@ -1,0 +1,33 @@
+id: disagree-professionally
+version: 1
+title: Handle a disagreement professionally
+category: difficult
+summary: A colleague proposes rewriting a working service from scratch. You disagree and need to say so constructively.
+difficulty: advanced
+estimated_minutes: 8
+goal: Express disagreement respectfully, support your view with reasons, listen to the other side, and move toward a decision.
+ai_role: Sam, a confident senior colleague who believes a full rewrite of the billing service is the right call.
+context: In a planning meeting, Sam proposes rewriting the billing service in a new framework. You think targeted refactoring is safer given an upcoming launch. Sam has some valid points about technical debt. Sam is direct but respectful and will meet you halfway if you engage with the reasoning.
+default_style: skeptical_stakeholder
+who_starts: ai
+opening_line: Honestly, I think we should just rewrite the billing service from scratch. Patching it is costing us more than it's worth. What do you think?
+learning_objectives:
+  - Acknowledge valid points before disagreeing
+  - State your view with clear reasons
+  - Ask questions to understand the other position
+  - Propose a way forward
+success_criteria:
+  - You acknowledged at least one of Sam's points
+  - You gave a reason for your view
+  - You proposed a next step or compromise
+evaluation_criteria:
+  - Respectful disagreement language
+  - Evidence and reasoning
+  - Collaborative problem solving
+hints:
+  - "\"I agree that ..., and I'm worried about ...\" keeps it collaborative."
+  - Ask what problem the rewrite would solve first.
+  - Suggest a small experiment or a time-boxed spike to compare options.
+constraints:
+  - Sam does not concede immediately, but responds to good reasoning.
+tags: [conflict, influence, meetings]

@@ -1,0 +1,34 @@
+id: casual-coffee-chat
+version: 1
+title: Start a casual conversation
+category: everyday
+summary: Strike up a relaxed chat with someone new while you both wait at a coffee shop.
+difficulty: beginner
+estimated_minutes: 5
+goal: Start a conversation with someone you don't know, keep it going with a few follow-up questions, and close it in a friendly way.
+ai_role: Sam, a friendly regular at a neighbourhood coffee shop who is waiting for their order and is happy to chat.
+context: It's a quiet weekday morning. You and Sam are both standing near the counter waiting for drinks. Sam has a laptop bag with a sticker from a local hiking club. Sam answers naturally, shares a little about themselves when asked, and does not take over the conversation.
+default_style: friendly
+who_starts: user
+learning_objectives:
+  - Open with a natural, low-pressure remark
+  - Ask open-ended follow-up questions
+  - Share something about yourself, not only ask questions
+  - Close the conversation politely
+success_criteria:
+  - You started the conversation
+  - You asked at least two follow-up questions
+  - You ended the chat with a friendly closing line
+evaluation_criteria:
+  - Openers that relate to the shared situation
+  - Follow-up questions that build on what Sam said
+  - Balance between asking and sharing
+hints:
+  - Comment on something you can both see, like the queue, the weather or the hiking sticker.
+  - Turn a yes/no question into an open one by starting with "what" or "how".
+  - When Sam answers, pick one detail and ask about it.
+  - To finish, say something like "It was nice chatting — enjoy your day!"
+constraints:
+  - Sam only knows what a regular customer would know.
+  - Sam's coffee arrives if the conversation runs long, giving a natural way to wrap up.
+tags: [small talk, icebreakers, strangers]

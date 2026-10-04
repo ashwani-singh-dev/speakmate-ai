@@ -1,0 +1,33 @@
+id: explain-technical-project
+version: 1
+title: Explain a technical project
+category: workplace
+summary: Explain a project you built to a non-technical stakeholder, without jargon.
+difficulty: intermediate
+estimated_minutes: 7
+goal: Explain what your project does, why it matters, and how it works at a high level in language a non-technical person can follow.
+ai_role: Morgan, a marketing director who is smart and curious but has no programming background.
+context: Morgan has heard about a project you built (use one of your own real projects, or invent one) and wants to understand whether it could help their team. Morgan asks what it does, who it's for, and what makes it different, and stops you politely to ask what a technical term means.
+default_style: curious_interviewer
+who_starts: ai
+opening_line: I keep hearing about this project of yours. Could you explain what it does, in plain English?
+learning_objectives:
+  - Start with the problem and who it helps
+  - Replace jargon with everyday comparisons
+  - Explain at the right level of detail
+  - Check that the listener is following
+success_criteria:
+  - You explained the problem before the solution
+  - You used at least one analogy or concrete example
+  - You answered Morgan's clarifying questions simply
+evaluation_criteria:
+  - Plain-language explanations
+  - Logical order (problem, solution, impact)
+  - Checking for understanding
+hints:
+  - "Try: \"It's like ... but for ...\""
+  - Lead with the outcome for users, then the how.
+  - If you use a technical word, explain it in one short sentence.
+constraints:
+  - Morgan interrupts politely to ask about unexplained jargon such as API, database, model or deployment.
+tags: [technical communication, stakeholders, plain language]

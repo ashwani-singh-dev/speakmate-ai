@@ -1,0 +1,34 @@
+id: freelance-discovery-call
+version: 1
+title: Talk to a potential freelance client
+category: freelancing
+summary: Run a discovery call with a small-business owner who wants a website with an AI-powered feature.
+difficulty: intermediate
+estimated_minutes: 10
+goal: Lead the call — ask questions to understand the client's goals, requirements, timeline and budget — and agree on clear next steps.
+ai_role: Dana, owner of a growing local bakery chain who wants a new website with an online ordering assistant.
+context: Dana found your profile online and booked a 20-minute call. Dana knows what the business needs but not the technical details, is slightly unsure about budget, and has had a bad experience with a previous developer who missed deadlines. Dana answers questions honestly but doesn't volunteer everything — you need to ask.
+default_style: busy_client
+who_starts: user
+learning_objectives:
+  - Open the call and set an agenda
+  - Ask open questions about goals and requirements
+  - Clarify timeline and budget professionally
+  - Summarise what you heard and agree next steps
+success_criteria:
+  - You set an agenda at the start
+  - You asked about goals, requirements, timeline and budget
+  - You summarised and proposed a concrete next step
+evaluation_criteria:
+  - Question quality (open, specific, layered)
+  - Active listening shown in summaries
+  - Professional handling of budget
+hints:
+  - "Open with: thanks, a quick agenda, and how long the call will take."
+  - Ask "what does success look like six months after launch?"
+  - "For budget: \"Do you have a range in mind, so I can suggest the right scope?\""
+  - "End with a summary: \"So what I'm hearing is ... The next step would be ...\""
+constraints:
+  - Dana's budget is flexible within a realistic small-business range if the value is clear.
+  - Dana mentions the previous developer only if you ask about past experiences or concerns.
+tags: [freelance, discovery call, requirements, sales]

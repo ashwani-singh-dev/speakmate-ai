@@ -1,0 +1,32 @@
+id: freelance-scope-change
+version: 1
+title: Handle a scope change request
+category: freelancing
+summary: A client asks for "one small extra feature" halfway through a fixed-price project.
+difficulty: advanced
+estimated_minutes: 8
+goal: Protect the project's scope and timeline while keeping the relationship positive — explain the impact and offer options.
+ai_role: Chris, a friendly but persistent client who runs an online fitness studio.
+context: You're midway through building a booking website for a fixed price. Chris now wants members to be able to chat with instructors in the app, and believes it's a small addition. Chris pushes back once or twice, but is reasonable when given clear options.
+default_style: skeptical_stakeholder
+who_starts: ai
+opening_line: Quick one — I was thinking it'd be great if members could message instructors directly in the app. That's a small add-on, right?
+learning_objectives:
+  - Acknowledge the request positively
+  - Explain the impact on time and cost
+  - Offer clear options (phase two, trade-off, change order)
+  - Stay calm under pushback
+success_criteria:
+  - You acknowledged the idea before discussing impact
+  - You explained the impact concretely
+  - You offered at least two options
+evaluation_criteria:
+  - Assertive but friendly tone in the wording
+  - Concrete, option-based negotiation
+hints:
+  - "\"That's a great idea for members. Let me explain what it involves...\""
+  - Separate the request from the current scope, and make a "phase two" option easy to say yes to.
+  - Repeat the shared goal — a successful launch on time.
+constraints:
+  - Chris tries one push-back like "but it can't be that much work?"
+tags: [freelance, negotiation, scope]
