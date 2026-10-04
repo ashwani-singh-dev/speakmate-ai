@@ -1,0 +1,43 @@
+# Likely filler-word rules, per language.
+#
+# Each rule is a regular expression matched case-insensitively against a user turn.
+# Rules are deliberately conservative: words such as "like", "so" and "kind of" are
+# only counted in positions where they usually act as fillers, which reduces false
+# positives at the cost of missing some real fillers.
+#
+# Note: Whisper often omits hesitation sounds ("um", "uh") from transcripts, so
+# counts from voice turns are usually an undercount.
+#
+# Override with FEEDBACK_FILLER_RULES_PATH to adapt these rules.
+version: 1
+languages:
+  en:
+    - term: "um / uh"
+      kind: hesitation
+      pattern: '\b(?:u+m+|u+h+m*|e+r+m+|e+r+|a+h+|h+m+|m{2,})\b'
+    - term: "like"
+      kind: discourse
+      # ", like," mid-sentence, or "Like," at the start of a sentence.
+      pattern: '(?:(?<=,\s)like(?=,)|(?:^|(?<=[.!?]\s))like(?=,))'
+    - term: "you know"
+      kind: discourse
+      pattern: '(?:(?<=,\s)|^|(?<=[.!?]\s))you know(?=[,.?!])'
+    - term: "I mean"
+      kind: discourse
+      pattern: '(?:^|(?<=[.!?,]\s))I mean(?=,)'
+    - term: "basically"
+      kind: discourse
+      pattern: '\bbasically\b'
+    - term: "literally"
+      kind: discourse
+      pattern: '\bliterally\b'
+    - term: "sort of / kind of"
+      kind: hedge
+      # Excludes "what kind of", "a kind of", "this sort of" (meaning a type).
+      pattern: '(?<!\bwhat\s)(?<!\bthat\s)(?<!\bthis\s)(?<!\ba\s)(?<!\bthe\s)(?<!\bany\s)(?<!\bsome\s)(?<!\bwhich\s)\b(?:sort|kind) of\b(?!\s+(?:a|an|the|thing|things|person|people|stuff)\b)'
+    - term: "so (sentence start)"
+      kind: discourse
+      pattern: '(?:^|(?<=[.!?]\s))so(?=,)'
+    - term: "actually (sentence start)"
+      kind: discourse
+      pattern: '(?:^|(?<=[.!?]\s))actually(?=,)'
