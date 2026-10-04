@@ -1,0 +1,5765 @@
+{
+  "components": {
+    "schemas": {
+      "CatalogModel": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "download_command": {
+            "title": "Download Command",
+            "type": "string"
+          },
+          "engine": {
+            "title": "Engine",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "installed": {
+            "title": "Installed",
+            "type": "boolean"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "license": {
+            "title": "License",
+            "type": "string"
+          },
+          "license_url": {
+            "title": "License Url",
+            "type": "string"
+          },
+          "recommended": {
+            "title": "Recommended",
+            "type": "boolean"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "engine",
+          "title",
+          "description",
+          "languages",
+          "recommended",
+          "license",
+          "license_url",
+          "size_bytes",
+          "installed",
+          "file_name",
+          "download_command"
+        ],
+        "title": "CatalogModel",
+        "type": "object"
+      },
+      "CategoryInfo": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "count"
+        ],
+        "title": "CategoryInfo",
+        "type": "object"
+      },
+      "ClientEvent": {
+        "discriminator": {
+          "mapping": {
+            "error.dismiss": "#/components/schemas/ErrorDismiss",
+            "input_audio.cancel": "#/components/schemas/InputAudioCancel",
+            "input_audio.commit": "#/components/schemas/InputAudioCommit",
+            "input_audio.start": "#/components/schemas/InputAudioStart",
+            "ping": "#/components/schemas/Ping",
+            "playback.finished": "#/components/schemas/PlaybackFinished",
+            "playback.started": "#/components/schemas/PlaybackStarted",
+            "response.cancel": "#/components/schemas/ResponseCancel",
+            "session.begin": "#/components/schemas/SessionBegin",
+            "session.end": "#/components/schemas/SessionEnd",
+            "session.pause": "#/components/schemas/SessionPause",
+            "session.resume": "#/components/schemas/SessionResume",
+            "session.update": "#/components/schemas/SessionUpdate",
+            "text_input": "#/components/schemas/TextInput",
+            "turn.retry": "#/components/schemas/TurnRetry"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SessionBegin"
+          },
+          {
+            "$ref": "#/components/schemas/InputAudioStart"
+          },
+          {
+            "$ref": "#/components/schemas/InputAudioCommit"
+          },
+          {
+            "$ref": "#/components/schemas/InputAudioCancel"
+          },
+          {
+            "$ref": "#/components/schemas/TextInput"
+          },
+          {
+            "$ref": "#/components/schemas/ResponseCancel"
+          },
+          {
+            "$ref": "#/components/schemas/PlaybackStarted"
+          },
+          {
+            "$ref": "#/components/schemas/PlaybackFinished"
+          },
+          {
+            "$ref": "#/components/schemas/TurnRetry"
+          },
+          {
+            "$ref": "#/components/schemas/ErrorDismiss"
+          },
+          {
+            "$ref": "#/components/schemas/SessionPause"
+          },
+          {
+            "$ref": "#/components/schemas/SessionResume"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEnd"
+          },
+          {
+            "$ref": "#/components/schemas/SessionUpdate"
+          },
+          {
+            "$ref": "#/components/schemas/Ping"
+          }
+        ]
+      },
+      "ComponentOut": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "llm",
+              "stt",
+              "tts"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/ProviderOption"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/SelectionOut"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProviderStatus"
+          }
+        },
+        "required": [
+          "kind",
+          "selection",
+          "status",
+          "options"
+        ],
+        "title": "ComponentOut",
+        "type": "object"
+      },
+      "ConversationOptions": {
+        "properties": {
+          "difficulties": {
+            "items": {
+              "$ref": "#/components/schemas/OptionInfo"
+            },
+            "title": "Difficulties",
+            "type": "array"
+          },
+          "feedback_intensities": {
+            "items": {
+              "$ref": "#/components/schemas/OptionInfo"
+            },
+            "title": "Feedback Intensities",
+            "type": "array"
+          },
+          "languages": {
+            "items": {
+              "$ref": "#/components/schemas/OptionInfo"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "styles": {
+            "items": {
+              "$ref": "#/components/schemas/OptionInfo"
+            },
+            "title": "Styles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "styles",
+          "difficulties",
+          "feedback_intensities",
+          "languages"
+        ],
+        "title": "ConversationOptions",
+        "type": "object"
+      },
+      "CreateSessionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario_id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$",
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/SessionSettings"
+          }
+        },
+        "required": [
+          "scenario_id"
+        ],
+        "title": "CreateSessionRequest",
+        "type": "object"
+      },
+      "CredentialStatus": {
+        "properties": {
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "environment",
+                  "keychain"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "used_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Used By",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "configured",
+          "source",
+          "used_by",
+          "editable"
+        ],
+        "title": "CredentialStatus",
+        "type": "object"
+      },
+      "CredentialUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "maxLength": 256,
+            "minLength": 16,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "title": "CredentialUpdate",
+        "type": "object"
+      },
+      "DataFlow": {
+        "properties": {
+          "data_sent": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Data Sent",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "llm",
+              "stt",
+              "tts"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "locality": {
+            "enum": [
+              "local",
+              "network",
+              "cloud",
+              "test"
+            ],
+            "title": "Locality",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "provider",
+          "locality",
+          "data_sent"
+        ],
+        "title": "DataFlow",
+        "type": "object"
+      },
+      "DatabaseInfo": {
+        "properties": {
+          "schema_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Revision"
+          },
+          "sessions": {
+            "title": "Sessions",
+            "type": "integer"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "turns": {
+            "title": "Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "schema_revision",
+          "sessions",
+          "turns",
+          "size_bytes"
+        ],
+        "title": "DatabaseInfo",
+        "type": "object"
+      },
+      "DeleteResult": {
+        "properties": {
+          "deleted": {
+            "title": "Deleted",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "title": "DeleteResult",
+        "type": "object"
+      },
+      "DiagnosticsOut": {
+        "properties": {
+          "database": {
+            "$ref": "#/components/schemas/DatabaseInfo"
+          },
+          "latency": {
+            "$ref": "#/components/schemas/LatencyReport"
+          },
+          "privacy": {
+            "$ref": "#/components/schemas/PrivacySummary"
+          },
+          "providers": {
+            "items": {
+              "$ref": "#/components/schemas/ProviderStatus"
+            },
+            "title": "Providers",
+            "type": "array"
+          },
+          "storage": {
+            "$ref": "#/components/schemas/StorageInfo"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemInfo"
+          }
+        },
+        "required": [
+          "system",
+          "database",
+          "storage",
+          "providers",
+          "privacy",
+          "latency"
+        ],
+        "title": "DiagnosticsOut",
+        "type": "object"
+      },
+      "EndSessionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "default": "user_ended",
+            "enum": [
+              "user_ended",
+              "time_limit"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "title": "EndSessionRequest",
+        "type": "object"
+      },
+      "ErrorDismiss": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "error.dismiss",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "ErrorDismiss",
+        "type": "object"
+      },
+      "ErrorEvent": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "fatal": {
+            "default": true,
+            "title": "Fatal",
+            "type": "boolean"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "recovery": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Recovery"
+          },
+          "retryable": {
+            "default": false,
+            "title": "Retryable",
+            "type": "boolean"
+          },
+          "stage": {
+            "enum": [
+              "capture",
+              "stt",
+              "llm",
+              "tts",
+              "session",
+              "protocol"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "type": {
+            "const": "error",
+            "default": "error",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "stage"
+        ],
+        "title": "ErrorEvent",
+        "type": "object"
+      },
+      "EvidenceOut": {
+        "properties": {
+          "char_end": {
+            "title": "Char End",
+            "type": "integer"
+          },
+          "char_start": {
+            "title": "Char Start",
+            "type": "integer"
+          },
+          "excerpt": {
+            "title": "Excerpt",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "speaker": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Speaker",
+            "type": "string"
+          },
+          "turn_id": {
+            "title": "Turn Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "turn_id",
+          "sequence",
+          "speaker",
+          "excerpt",
+          "char_start",
+          "char_end"
+        ],
+        "title": "EvidenceOut",
+        "type": "object"
+      },
+      "FeedbackItemOut": {
+        "properties": {
+          "alternative_wording": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternative Wording"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceOut"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "evidence_strength": {
+            "anyOf": [
+              {
+                "enum": [
+                  "single",
+                  "multiple"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Strength"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "observed",
+              "audio",
+              "ai_suggestion"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "observation": {
+            "title": "Observation",
+            "type": "string"
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_rating": {
+            "anyOf": [
+              {
+                "enum": [
+                  "useful",
+                  "not_useful"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Rating"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "category",
+          "title",
+          "observation",
+          "evidence"
+        ],
+        "title": "FeedbackItemOut",
+        "type": "object"
+      },
+      "FeedbackReportOut": {
+        "properties": {
+          "ai_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Error"
+          },
+          "ai_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Model"
+          },
+          "ai_status": {
+            "enum": [
+              "not_requested",
+              "pending",
+              "ready",
+              "failed",
+              "skipped",
+              "insufficient_data"
+            ],
+            "title": "Ai Status",
+            "type": "string"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "discarded_items": {
+            "title": "Discarded Items",
+            "type": "integer"
+          },
+          "intensity": {
+            "title": "Intensity",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetricsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_exercise": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextExercise"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "generating",
+              "ready",
+              "failed",
+              "insufficient_data"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "required": [
+          "session_id",
+          "status",
+          "ai_status",
+          "ai_model",
+          "ai_error",
+          "intensity",
+          "summary",
+          "next_exercise",
+          "discarded_items",
+          "metrics",
+          "items",
+          "created_at",
+          "completed_at"
+        ],
+        "title": "FeedbackReportOut",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthOut": {
+        "properties": {
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "uptime_seconds": {
+            "title": "Uptime Seconds",
+            "type": "number"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version",
+          "uptime_seconds",
+          "environment"
+        ],
+        "title": "HealthOut",
+        "type": "object"
+      },
+      "InputAudioCancel": {
+        "additionalProperties": false,
+        "properties": {
+          "turn_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Turn Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "input_audio.cancel",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "turn_id"
+        ],
+        "title": "InputAudioCancel",
+        "type": "object"
+      },
+      "InputAudioCommit": {
+        "additionalProperties": false,
+        "properties": {
+          "turn_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Turn Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "input_audio.commit",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "turn_id"
+        ],
+        "title": "InputAudioCommit",
+        "type": "object"
+      },
+      "InputAudioStart": {
+        "additionalProperties": false,
+        "properties": {
+          "interrupt": {
+            "default": false,
+            "title": "Interrupt",
+            "type": "boolean"
+          },
+          "sample_rate": {
+            "const": 16000,
+            "default": 16000,
+            "title": "Sample Rate",
+            "type": "integer"
+          },
+          "turn_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Turn Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "input_audio.start",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "turn_id"
+        ],
+        "title": "InputAudioStart",
+        "type": "object"
+      },
+      "LatencyReport": {
+        "properties": {
+          "cold_llm_first_token": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatencyStat"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "warm": {
+            "items": {
+              "$ref": "#/components/schemas/LatencyStat"
+            },
+            "title": "Warm",
+            "type": "array"
+          },
+          "window_turns": {
+            "title": "Window Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "window_turns",
+          "warm",
+          "cold_llm_first_token",
+          "note"
+        ],
+        "title": "LatencyReport",
+        "type": "object"
+      },
+      "LatencyStat": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Ms"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Ms"
+          },
+          "p90_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 Ms"
+          }
+        },
+        "required": [
+          "metric",
+          "label",
+          "count",
+          "p50_ms",
+          "p90_ms",
+          "max_ms"
+        ],
+        "title": "LatencyStat",
+        "type": "object"
+      },
+      "LiveCapabilities": {
+        "properties": {
+          "partial_transcripts": {
+            "title": "Partial Transcripts",
+            "type": "boolean"
+          },
+          "streaming_text": {
+            "title": "Streaming Text",
+            "type": "boolean"
+          },
+          "stt_languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Stt Languages",
+            "type": "array"
+          },
+          "voice_output": {
+            "title": "Voice Output",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "voice_output",
+          "streaming_text",
+          "partial_transcripts",
+          "stt_languages"
+        ],
+        "title": "LiveCapabilities",
+        "type": "object"
+      },
+      "LiveLimits": {
+        "properties": {
+          "max_text_chars": {
+            "title": "Max Text Chars",
+            "type": "integer"
+          },
+          "max_turn_seconds": {
+            "title": "Max Turn Seconds",
+            "type": "integer"
+          },
+          "min_turn_ms": {
+            "title": "Min Turn Ms",
+            "type": "integer"
+          },
+          "sample_rate": {
+            "default": 16000,
+            "title": "Sample Rate",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "max_turn_seconds",
+          "min_turn_ms",
+          "max_text_chars"
+        ],
+        "title": "LiveLimits",
+        "type": "object"
+      },
+      "LlmModelOut": {
+        "properties": {
+          "family": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Family"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parameter_size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parameter Size"
+          },
+          "quantization": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantization"
+          },
+          "selected": {
+            "default": false,
+            "title": "Selected",
+            "type": "boolean"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "LlmModelOut",
+        "type": "object"
+      },
+      "LlmModelsOut": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/LlmModelOut"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "recovery": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery"
+          }
+        },
+        "required": [
+          "provider",
+          "models"
+        ],
+        "title": "LlmModelsOut",
+        "type": "object"
+      },
+      "MetricsOut": {
+        "properties": {
+          "assistant_turns": {
+            "title": "Assistant Turns",
+            "type": "integer"
+          },
+          "avg_words_per_turn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Words Per Turn"
+          },
+          "filler_by_term": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Filler By Term",
+            "type": "object"
+          },
+          "filler_count": {
+            "title": "Filler Count",
+            "type": "integer"
+          },
+          "filler_per_100_words": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filler Per 100 Words"
+          },
+          "filler_per_minute": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filler Per Minute"
+          },
+          "long_answers": {
+            "title": "Long Answers",
+            "type": "integer"
+          },
+          "longest_turn_words": {
+            "title": "Longest Turn Words",
+            "type": "integer"
+          },
+          "method_version": {
+            "title": "Method Version",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "questions_asked": {
+            "title": "Questions Asked",
+            "type": "integer"
+          },
+          "short_answers": {
+            "title": "Short Answers",
+            "type": "integer"
+          },
+          "user_speaking_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Speaking Ms"
+          },
+          "user_turns": {
+            "title": "User Turns",
+            "type": "integer"
+          },
+          "user_words": {
+            "title": "User Words",
+            "type": "integer"
+          },
+          "words_per_minute": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Words Per Minute"
+          }
+        },
+        "required": [
+          "method_version",
+          "user_turns",
+          "assistant_turns",
+          "user_words",
+          "avg_words_per_turn",
+          "longest_turn_words",
+          "filler_count",
+          "filler_per_100_words",
+          "filler_by_term",
+          "questions_asked",
+          "long_answers",
+          "short_answers",
+          "user_speaking_ms",
+          "words_per_minute",
+          "filler_per_minute",
+          "notes"
+        ],
+        "title": "MetricsOut",
+        "type": "object"
+      },
+      "NextExercise": {
+        "properties": {
+          "instructions": {
+            "title": "Instructions",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "instructions"
+        ],
+        "title": "NextExercise",
+        "type": "object"
+      },
+      "OptionInfo": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "title": "OptionInfo",
+        "type": "object"
+      },
+      "Ping": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "ping",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "Ping",
+        "type": "object"
+      },
+      "PlaybackFinished": {
+        "additionalProperties": false,
+        "properties": {
+          "response_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Response Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "playback.finished",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "response_id"
+        ],
+        "title": "PlaybackFinished",
+        "type": "object"
+      },
+      "PlaybackStarted": {
+        "additionalProperties": false,
+        "properties": {
+          "response_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Response Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "playback.started",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "response_id"
+        ],
+        "title": "PlaybackStarted",
+        "type": "object"
+      },
+      "Pong": {
+        "properties": {
+          "type": {
+            "const": "pong",
+            "default": "pong",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "title": "Pong",
+        "type": "object"
+      },
+      "Preferences": {
+        "additionalProperties": false,
+        "description": "User preferences. Stored per owner; unknown keys are rejected.",
+        "properties": {
+          "default_difficulty": {
+            "default": "standard",
+            "enum": [
+              "gentle",
+              "standard",
+              "challenging"
+            ],
+            "title": "Default Difficulty",
+            "type": "string"
+          },
+          "default_duration_minutes": {
+            "anyOf": [
+              {
+                "maximum": 60.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Duration Minutes"
+          },
+          "default_feedback_intensity": {
+            "default": "standard",
+            "enum": [
+              "light",
+              "standard",
+              "detailed"
+            ],
+            "title": "Default Feedback Intensity",
+            "type": "string"
+          },
+          "default_style": {
+            "default": "friendly",
+            "enum": [
+              "friendly",
+              "neutral_professional",
+              "busy_client",
+              "curious_interviewer",
+              "skeptical_stakeholder"
+            ],
+            "title": "Default Style",
+            "type": "string"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "pattern": "^[\\w .'-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "hints_enabled": {
+            "default": true,
+            "title": "Hints Enabled",
+            "type": "boolean"
+          },
+          "reduce_motion": {
+            "default": "system",
+            "enum": [
+              "system",
+              "reduce",
+              "allow"
+            ],
+            "title": "Reduce Motion",
+            "type": "string"
+          },
+          "retention_days": {
+            "anyOf": [
+              {
+                "enum": [
+                  7,
+                  30,
+                  90,
+                  365
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retention Days"
+          },
+          "show_live_transcript": {
+            "default": true,
+            "title": "Show Live Transcript",
+            "type": "boolean"
+          },
+          "speech_speed": {
+            "default": 1.0,
+            "maximum": 1.3,
+            "minimum": 0.7,
+            "title": "Speech Speed",
+            "type": "number"
+          },
+          "talk_mode": {
+            "default": "toggle",
+            "enum": [
+              "toggle",
+              "hold",
+              "hands_free"
+            ],
+            "title": "Talk Mode",
+            "type": "string"
+          },
+          "transcript_text_size": {
+            "default": "standard",
+            "enum": [
+              "standard",
+              "large",
+              "x-large"
+            ],
+            "title": "Transcript Text Size",
+            "type": "string"
+          },
+          "voice_enabled": {
+            "default": true,
+            "title": "Voice Enabled",
+            "type": "boolean"
+          },
+          "voice_interrupts": {
+            "default": false,
+            "title": "Voice Interrupts",
+            "type": "boolean"
+          }
+        },
+        "title": "Preferences",
+        "type": "object"
+      },
+      "PreferencesUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "default_difficulty": {
+            "anyOf": [
+              {
+                "enum": [
+                  "gentle",
+                  "standard",
+                  "challenging"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Difficulty"
+          },
+          "default_duration_minutes": {
+            "anyOf": [
+              {
+                "maximum": 60.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "0 = open-ended",
+            "title": "Default Duration Minutes"
+          },
+          "default_feedback_intensity": {
+            "anyOf": [
+              {
+                "enum": [
+                  "light",
+                  "standard",
+                  "detailed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Feedback Intensity"
+          },
+          "default_style": {
+            "anyOf": [
+              {
+                "enum": [
+                  "friendly",
+                  "neutral_professional",
+                  "busy_client",
+                  "curious_interviewer",
+                  "skeptical_stakeholder"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Style"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "pattern": "^[\\w .'-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "hints_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hints Enabled"
+          },
+          "reduce_motion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "system",
+                  "reduce",
+                  "allow"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reduce Motion"
+          },
+          "retention_days": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  7,
+                  30,
+                  90,
+                  365
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "0 = keep forever",
+            "title": "Retention Days"
+          },
+          "show_live_transcript": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show Live Transcript"
+          },
+          "speech_speed": {
+            "anyOf": [
+              {
+                "maximum": 1.3,
+                "minimum": 0.7,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speech Speed"
+          },
+          "talk_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "toggle",
+                  "hold",
+                  "hands_free"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Talk Mode"
+          },
+          "transcript_text_size": {
+            "anyOf": [
+              {
+                "enum": [
+                  "standard",
+                  "large",
+                  "x-large"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transcript Text Size"
+          },
+          "voice_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Enabled"
+          },
+          "voice_interrupts": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice Interrupts"
+          }
+        },
+        "title": "PreferencesUpdate",
+        "type": "object"
+      },
+      "PrivacyInfo": {
+        "properties": {
+          "api_bound_to_loopback": {
+            "title": "Api Bound To Loopback",
+            "type": "boolean"
+          },
+          "audio_persisted": {
+            "title": "Audio Persisted",
+            "type": "boolean"
+          },
+          "cloud_providers_enabled": {
+            "title": "Cloud Providers Enabled",
+            "type": "boolean"
+          },
+          "logs_include_content": {
+            "title": "Logs Include Content",
+            "type": "boolean"
+          },
+          "retention_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retention Days"
+          },
+          "stored": {
+            "$ref": "#/components/schemas/StoredDataInfo"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/PrivacySummary"
+          },
+          "transcripts_persisted": {
+            "title": "Transcripts Persisted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "summary",
+          "stored",
+          "audio_persisted",
+          "transcripts_persisted",
+          "retention_days",
+          "logs_include_content",
+          "cloud_providers_enabled",
+          "api_bound_to_loopback"
+        ],
+        "title": "PrivacyInfo",
+        "type": "object"
+      },
+      "PrivacySummary": {
+        "properties": {
+          "ai_mode": {
+            "title": "Ai Mode",
+            "type": "string"
+          },
+          "audio_persisted": {
+            "default": false,
+            "title": "Audio Persisted",
+            "type": "boolean"
+          },
+          "flows": {
+            "items": {
+              "$ref": "#/components/schemas/DataFlow"
+            },
+            "title": "Flows",
+            "type": "array"
+          },
+          "level": {
+            "enum": [
+              "local",
+              "network",
+              "cloud",
+              "test"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "transcripts_persisted": {
+            "default": true,
+            "title": "Transcripts Persisted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "level",
+          "ai_mode",
+          "flows"
+        ],
+        "title": "PrivacySummary",
+        "type": "object"
+      },
+      "ProgressPoint": {
+        "properties": {
+          "active_seconds": {
+            "title": "Active Seconds",
+            "type": "number"
+          },
+          "avg_words_per_turn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Words Per Turn"
+          },
+          "filler_per_100_words": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filler Per 100 Words"
+          },
+          "questions_asked": {
+            "title": "Questions Asked",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_turns": {
+            "title": "User Turns",
+            "type": "integer"
+          },
+          "user_words": {
+            "title": "User Words",
+            "type": "integer"
+          },
+          "words_per_minute": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Words Per Minute"
+          }
+        },
+        "required": [
+          "session_id",
+          "title",
+          "started_at",
+          "active_seconds",
+          "user_turns",
+          "user_words",
+          "avg_words_per_turn",
+          "filler_per_100_words",
+          "questions_asked",
+          "words_per_minute"
+        ],
+        "title": "ProgressPoint",
+        "type": "object"
+      },
+      "ProgressSummary": {
+        "properties": {
+          "by_category": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Category",
+            "type": "object"
+          },
+          "current_streak_days": {
+            "title": "Current Streak Days",
+            "type": "integer"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "method_notes": {
+            "additionalProperties": true,
+            "title": "Method Notes",
+            "type": "object"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/ProgressPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "practice_days_last_30": {
+            "title": "Practice Days Last 30",
+            "type": "integer"
+          },
+          "sessions_completed": {
+            "title": "Sessions Completed",
+            "type": "integer"
+          },
+          "sufficient_data": {
+            "title": "Sufficient Data",
+            "type": "boolean"
+          },
+          "total_practice_seconds": {
+            "title": "Total Practice Seconds",
+            "type": "number"
+          }
+        },
+        "required": [
+          "sessions_completed",
+          "total_practice_seconds",
+          "practice_days_last_30",
+          "current_streak_days",
+          "sufficient_data",
+          "message",
+          "points",
+          "by_category",
+          "method_notes"
+        ],
+        "title": "ProgressSummary",
+        "type": "object"
+      },
+      "ProviderCapabilities": {
+        "properties": {
+          "data_sent": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Data Sent",
+            "type": "array"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "input_formats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Input Formats",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "llm",
+              "stt",
+              "tts"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "locality": {
+            "enum": [
+              "local",
+              "network",
+              "cloud",
+              "test"
+            ],
+            "title": "Locality",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "output_formats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Output Formats",
+            "type": "array"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "sample_rate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Rate"
+          },
+          "streaming_input": {
+            "default": false,
+            "title": "Streaming Input",
+            "type": "boolean"
+          },
+          "streaming_output": {
+            "default": false,
+            "title": "Streaming Output",
+            "type": "boolean"
+          },
+          "structured_output": {
+            "default": false,
+            "title": "Structured Output",
+            "type": "boolean"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          }
+        },
+        "required": [
+          "kind",
+          "provider",
+          "display_name",
+          "locality"
+        ],
+        "title": "ProviderCapabilities",
+        "type": "object"
+      },
+      "ProviderHealth": {
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "recovery": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "degraded",
+              "unavailable",
+              "not_configured"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ],
+        "title": "ProviderHealth",
+        "type": "object"
+      },
+      "ProviderIdentity": {
+        "properties": {
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "locality": {
+            "title": "Locality",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          }
+        },
+        "required": [
+          "provider",
+          "display_name",
+          "locality"
+        ],
+        "title": "ProviderIdentity",
+        "type": "object"
+      },
+      "ProviderOption": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "consented": {
+            "default": false,
+            "title": "Consented",
+            "type": "boolean"
+          },
+          "data_sent": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Data Sent",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "llm",
+              "stt",
+              "tts"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "locality": {
+            "enum": [
+              "local",
+              "network",
+              "cloud",
+              "test"
+            ],
+            "title": "Locality",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "requires_consent": {
+            "default": false,
+            "title": "Requires Consent",
+            "type": "boolean"
+          },
+          "selected": {
+            "default": false,
+            "title": "Selected",
+            "type": "boolean"
+          },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason"
+          }
+        },
+        "required": [
+          "kind",
+          "provider",
+          "display_name",
+          "description",
+          "locality",
+          "available"
+        ],
+        "title": "ProviderOption",
+        "type": "object"
+      },
+      "ProviderStatus": {
+        "properties": {
+          "capabilities": {
+            "$ref": "#/components/schemas/ProviderCapabilities"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "health": {
+            "$ref": "#/components/schemas/ProviderHealth"
+          },
+          "kind": {
+            "enum": [
+              "llm",
+              "stt",
+              "tts"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "locality": {
+            "enum": [
+              "local",
+              "network",
+              "cloud",
+              "test"
+            ],
+            "title": "Locality",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          }
+        },
+        "required": [
+          "kind",
+          "provider",
+          "display_name",
+          "locality",
+          "health",
+          "capabilities"
+        ],
+        "title": "ProviderStatus",
+        "type": "object"
+      },
+      "ProvidersOut": {
+        "properties": {
+          "ai_mode": {
+            "title": "Ai Mode",
+            "type": "string"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentOut"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "privacy": {
+            "$ref": "#/components/schemas/PrivacySummary"
+          }
+        },
+        "required": [
+          "ai_mode",
+          "privacy",
+          "components"
+        ],
+        "title": "ProvidersOut",
+        "type": "object"
+      },
+      "RateFeedbackRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "rating": {
+            "anyOf": [
+              {
+                "enum": [
+                  "useful",
+                  "not_useful"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null clears the rating",
+            "title": "Rating"
+          }
+        },
+        "required": [
+          "rating"
+        ],
+        "title": "RateFeedbackRequest",
+        "type": "object"
+      },
+      "ResponseAudioChunk": {
+        "properties": {
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "integer"
+          },
+          "pcm_base64": {
+            "title": "Pcm Base64",
+            "type": "string"
+          },
+          "response_id": {
+            "title": "Response Id",
+            "type": "string"
+          },
+          "sample_rate": {
+            "title": "Sample Rate",
+            "type": "integer"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "response.audio.chunk",
+            "default": "response.audio.chunk",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "response_id",
+          "seq",
+          "sample_rate",
+          "duration_ms",
+          "pcm_base64",
+          "text"
+        ],
+        "title": "ResponseAudioChunk",
+        "type": "object"
+      },
+      "ResponseAudioDone": {
+        "properties": {
+          "chunks": {
+            "title": "Chunks",
+            "type": "integer"
+          },
+          "response_id": {
+            "title": "Response Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "response.audio.done",
+            "default": "response.audio.done",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "response_id",
+          "chunks"
+        ],
+        "title": "ResponseAudioDone",
+        "type": "object"
+      },
+      "ResponseCancel": {
+        "additionalProperties": false,
+        "properties": {
+          "response_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Response Id"
+          },
+          "type": {
+            "const": "response.cancel",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "ResponseCancel",
+        "type": "object"
+      },
+      "ResponseDone": {
+        "properties": {
+          "response_id": {
+            "title": "Response Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "interrupted",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "turn": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TurnOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "type": {
+            "const": "response.done",
+            "default": "response.done",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "response_id",
+          "status"
+        ],
+        "title": "ResponseDone",
+        "type": "object"
+      },
+      "ResponseStarted": {
+        "properties": {
+          "in_reply_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "In Reply To"
+          },
+          "response_id": {
+            "title": "Response Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "response.started",
+            "default": "response.started",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "response_id"
+        ],
+        "title": "ResponseStarted",
+        "type": "object"
+      },
+      "ResponseTextDelta": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "response_id": {
+            "title": "Response Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "response.text.delta",
+            "default": "response.text.delta",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "response_id",
+          "index",
+          "text"
+        ],
+        "title": "ResponseTextDelta",
+        "type": "object"
+      },
+      "ScenarioBrief": {
+        "properties": {
+          "ai_role": {
+            "title": "Ai Role",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "goal": {
+            "title": "Goal",
+            "type": "string"
+          },
+          "hints": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hints",
+            "type": "array"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "learning_objectives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Learning Objectives",
+            "type": "array"
+          },
+          "success_criteria": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Success Criteria",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "who_starts": {
+            "enum": [
+              "user",
+              "ai"
+            ],
+            "title": "Who Starts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "category",
+          "goal",
+          "ai_role",
+          "who_starts",
+          "learning_objectives",
+          "hints"
+        ],
+        "title": "ScenarioBrief",
+        "type": "object"
+      },
+      "ScenarioCatalog": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryInfo"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "categories",
+          "items"
+        ],
+        "title": "ScenarioCatalog",
+        "type": "object"
+      },
+      "ScenarioDetail": {
+        "properties": {
+          "ai_role": {
+            "title": "Ai Role",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "context": {
+            "title": "Context",
+            "type": "string"
+          },
+          "default_style": {
+            "title": "Default Style",
+            "type": "string"
+          },
+          "difficulty": {
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "estimated_minutes": {
+            "title": "Estimated Minutes",
+            "type": "integer"
+          },
+          "evaluation_criteria": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evaluation Criteria",
+            "type": "array"
+          },
+          "goal": {
+            "title": "Goal",
+            "type": "string"
+          },
+          "hints": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Hints",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "learning_objectives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Learning Objectives",
+            "type": "array"
+          },
+          "opening_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Line"
+          },
+          "success_criteria": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Success Criteria",
+            "type": "array"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "who_starts": {
+            "title": "Who Starts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "summary",
+          "difficulty",
+          "estimated_minutes",
+          "default_style",
+          "who_starts",
+          "tags",
+          "version",
+          "goal",
+          "ai_role",
+          "context",
+          "opening_line",
+          "learning_objectives",
+          "success_criteria",
+          "evaluation_criteria",
+          "hints"
+        ],
+        "title": "ScenarioDetail",
+        "type": "object"
+      },
+      "ScenarioSummary": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "default_style": {
+            "title": "Default Style",
+            "type": "string"
+          },
+          "difficulty": {
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "estimated_minutes": {
+            "title": "Estimated Minutes",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "who_starts": {
+            "title": "Who Starts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "category",
+          "summary",
+          "difficulty",
+          "estimated_minutes",
+          "default_style",
+          "who_starts",
+          "tags"
+        ],
+        "title": "ScenarioSummary",
+        "type": "object"
+      },
+      "SelectProviderRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm_data_transmission": {
+            "default": false,
+            "title": "Confirm Data Transmission",
+            "type": "boolean"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "provider": {
+            "pattern": "^[a-z_]{2,40}$",
+            "title": "Provider",
+            "type": "string"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          }
+        },
+        "required": [
+          "provider"
+        ],
+        "title": "SelectProviderRequest",
+        "type": "object"
+      },
+      "SelectionOut": {
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          }
+        },
+        "required": [
+          "provider"
+        ],
+        "title": "SelectionOut",
+        "type": "object"
+      },
+      "SelfTestResult": {
+        "properties": {
+          "audio_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Base64"
+          },
+          "cold_start": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cold Start"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Detail",
+            "type": "object"
+          },
+          "kind": {
+            "enum": [
+              "llm",
+              "stt",
+              "tts"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "sample_rate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Rate"
+          }
+        },
+        "required": [
+          "kind",
+          "ok",
+          "message"
+        ],
+        "title": "SelfTestResult",
+        "type": "object"
+      },
+      "ServerEvent": {
+        "discriminator": {
+          "mapping": {
+            "error": "#/components/schemas/ErrorEvent",
+            "metrics.turn": "#/components/schemas/TurnMetrics",
+            "pong": "#/components/schemas/Pong",
+            "response.audio.chunk": "#/components/schemas/ResponseAudioChunk",
+            "response.audio.done": "#/components/schemas/ResponseAudioDone",
+            "response.done": "#/components/schemas/ResponseDone",
+            "response.started": "#/components/schemas/ResponseStarted",
+            "response.text.delta": "#/components/schemas/ResponseTextDelta",
+            "session.ended": "#/components/schemas/SessionEnded",
+            "session.notice": "#/components/schemas/SessionNotice",
+            "session.snapshot": "#/components/schemas/SessionSnapshot",
+            "session.state": "#/components/schemas/StateChanged",
+            "transcript.empty": "#/components/schemas/TranscriptEmpty",
+            "transcript.final": "#/components/schemas/TranscriptFinal"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SessionSnapshot"
+          },
+          {
+            "$ref": "#/components/schemas/StateChanged"
+          },
+          {
+            "$ref": "#/components/schemas/TranscriptFinal"
+          },
+          {
+            "$ref": "#/components/schemas/TranscriptEmpty"
+          },
+          {
+            "$ref": "#/components/schemas/ResponseStarted"
+          },
+          {
+            "$ref": "#/components/schemas/ResponseTextDelta"
+          },
+          {
+            "$ref": "#/components/schemas/ResponseAudioChunk"
+          },
+          {
+            "$ref": "#/components/schemas/ResponseAudioDone"
+          },
+          {
+            "$ref": "#/components/schemas/ResponseDone"
+          },
+          {
+            "$ref": "#/components/schemas/TurnMetrics"
+          },
+          {
+            "$ref": "#/components/schemas/SessionNotice"
+          },
+          {
+            "$ref": "#/components/schemas/ErrorEvent"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEnded"
+          },
+          {
+            "$ref": "#/components/schemas/Pong"
+          }
+        ]
+      },
+      "SessionBegin": {
+        "additionalProperties": false,
+        "description": "Sent after a user gesture unlocks audio; plays the opening line if the AI starts.",
+        "properties": {
+          "type": {
+            "const": "session.begin",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SessionBegin",
+        "type": "object"
+      },
+      "SessionDetail": {
+        "properties": {
+          "active_seconds": {
+            "title": "Active Seconds",
+            "type": "number"
+          },
+          "end_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Reason"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "feedback_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback Status"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "last_activity_at": {
+            "format": "date-time",
+            "title": "Last Activity At",
+            "type": "string"
+          },
+          "privacy_level": {
+            "title": "Privacy Level",
+            "type": "string"
+          },
+          "providers": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ProviderIdentity"
+            },
+            "title": "Providers",
+            "type": "object"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/ScenarioBrief"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/SessionSettings"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "paused",
+              "completed",
+              "interrupted",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/TurnOut"
+            },
+            "title": "Turns",
+            "type": "array"
+          },
+          "user_turns": {
+            "default": 0,
+            "title": "User Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "scenario",
+          "settings",
+          "providers",
+          "privacy_level",
+          "active_seconds",
+          "started_at",
+          "last_activity_at",
+          "turns"
+        ],
+        "title": "SessionDetail",
+        "type": "object"
+      },
+      "SessionEnd": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "default": "user_ended",
+            "enum": [
+              "user_ended",
+              "time_limit"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "type": {
+            "const": "session.end",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SessionEnd",
+        "type": "object"
+      },
+      "SessionEnded": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "type": {
+            "const": "session.ended",
+            "default": "session.ended",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "status"
+        ],
+        "title": "SessionEnded",
+        "type": "object"
+      },
+      "SessionListItem": {
+        "properties": {
+          "active_seconds": {
+            "title": "Active Seconds",
+            "type": "number"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "feedback_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback Status"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "First user sentence, for search results.",
+            "title": "Preview"
+          },
+          "scenario_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario Id"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "paused",
+              "completed",
+              "interrupted",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_turns": {
+            "title": "User Turns",
+            "type": "integer"
+          },
+          "user_words": {
+            "title": "User Words",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "scenario_id",
+          "category",
+          "started_at",
+          "ended_at",
+          "active_seconds",
+          "user_turns",
+          "user_words",
+          "feedback_status"
+        ],
+        "title": "SessionListItem",
+        "type": "object"
+      },
+      "SessionNotice": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "time_limit_reached",
+              "voice_degraded",
+              "replaced_connection"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "const": "session.notice",
+            "default": "session.notice",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "message"
+        ],
+        "title": "SessionNotice",
+        "type": "object"
+      },
+      "SessionPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SessionListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "SessionPage",
+        "type": "object"
+      },
+      "SessionPause": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "session.pause",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SessionPause",
+        "type": "object"
+      },
+      "SessionResume": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "session.resume",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SessionResume",
+        "type": "object"
+      },
+      "SessionSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "difficulty": {
+            "default": "standard",
+            "enum": [
+              "gentle",
+              "standard",
+              "challenging"
+            ],
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "anyOf": [
+              {
+                "maximum": 60.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Minutes"
+          },
+          "feedback_intensity": {
+            "default": "standard",
+            "enum": [
+              "light",
+              "standard",
+              "detailed"
+            ],
+            "title": "Feedback Intensity",
+            "type": "string"
+          },
+          "focus_objectives": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Focus Objectives",
+            "type": "array"
+          },
+          "hints_enabled": {
+            "default": true,
+            "title": "Hints Enabled",
+            "type": "boolean"
+          },
+          "language": {
+            "const": "en",
+            "default": "en",
+            "title": "Language",
+            "type": "string"
+          },
+          "speech_speed": {
+            "default": 1.0,
+            "maximum": 1.3,
+            "minimum": 0.7,
+            "title": "Speech Speed",
+            "type": "number"
+          },
+          "style": {
+            "default": "friendly",
+            "enum": [
+              "friendly",
+              "neutral_professional",
+              "busy_client",
+              "curious_interviewer",
+              "skeptical_stakeholder"
+            ],
+            "title": "Style",
+            "type": "string"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "pattern": "^[\\w .()'-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          },
+          "voice_enabled": {
+            "default": true,
+            "title": "Voice Enabled",
+            "type": "boolean"
+          }
+        },
+        "title": "SessionSettings",
+        "type": "object"
+      },
+      "SessionSnapshot": {
+        "properties": {
+          "awaiting_begin": {
+            "title": "Awaiting Begin",
+            "type": "boolean"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/LiveCapabilities"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/LiveLimits"
+          },
+          "protocol_version": {
+            "default": 1,
+            "title": "Protocol Version",
+            "type": "integer"
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionDetail"
+          },
+          "state": {
+            "enum": [
+              "IDLE",
+              "READY",
+              "LISTENING",
+              "TRANSCRIBING",
+              "THINKING",
+              "SPEAKING",
+              "INTERRUPTED",
+              "PAUSED",
+              "COMPLETED",
+              "ERROR"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "type": {
+            "const": "session.snapshot",
+            "default": "session.snapshot",
+            "title": "Type",
+            "type": "string"
+          },
+          "voice_enabled": {
+            "title": "Voice Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "session",
+          "state",
+          "awaiting_begin",
+          "voice_enabled",
+          "capabilities",
+          "limits"
+        ],
+        "title": "SessionSnapshot",
+        "type": "object"
+      },
+      "SessionUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "session.update",
+            "title": "Type",
+            "type": "string"
+          },
+          "voice_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Voice Enabled"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SessionUpdate",
+        "type": "object"
+      },
+      "StateChanged": {
+        "properties": {
+          "previous": {
+            "enum": [
+              "IDLE",
+              "READY",
+              "LISTENING",
+              "TRANSCRIBING",
+              "THINKING",
+              "SPEAKING",
+              "INTERRUPTED",
+              "PAUSED",
+              "COMPLETED",
+              "ERROR"
+            ],
+            "title": "Previous",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          },
+          "response_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Response Id"
+          },
+          "state": {
+            "enum": [
+              "IDLE",
+              "READY",
+              "LISTENING",
+              "TRANSCRIBING",
+              "THINKING",
+              "SPEAKING",
+              "INTERRUPTED",
+              "PAUSED",
+              "COMPLETED",
+              "ERROR"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Turn Id"
+          },
+          "type": {
+            "const": "session.state",
+            "default": "session.state",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "previous"
+        ],
+        "title": "StateChanged",
+        "type": "object"
+      },
+      "StorageInfo": {
+        "properties": {
+          "disk_free_bytes": {
+            "title": "Disk Free Bytes",
+            "type": "integer"
+          },
+          "disk_total_bytes": {
+            "title": "Disk Total Bytes",
+            "type": "integer"
+          },
+          "low_space_warning": {
+            "title": "Low Space Warning",
+            "type": "boolean"
+          },
+          "models_bytes": {
+            "title": "Models Bytes",
+            "type": "integer"
+          },
+          "models_dir": {
+            "title": "Models Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "disk_free_bytes",
+          "disk_total_bytes",
+          "models_dir",
+          "models_bytes",
+          "low_space_warning"
+        ],
+        "title": "StorageInfo",
+        "type": "object"
+      },
+      "StoredDataInfo": {
+        "properties": {
+          "database_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Database Path"
+          },
+          "sessions": {
+            "title": "Sessions",
+            "type": "integer"
+          },
+          "turns": {
+            "title": "Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "database_path",
+          "sessions",
+          "turns"
+        ],
+        "title": "StoredDataInfo",
+        "type": "object"
+      },
+      "SystemInfo": {
+        "properties": {
+          "ai_mode": {
+            "title": "Ai Mode",
+            "type": "string"
+          },
+          "api_host": {
+            "title": "Api Host",
+            "type": "string"
+          },
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "app_env": {
+            "title": "App Env",
+            "type": "string"
+          },
+          "loopback_only": {
+            "title": "Loopback Only",
+            "type": "boolean"
+          },
+          "machine": {
+            "title": "Machine",
+            "type": "string"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "string"
+          },
+          "python": {
+            "title": "Python",
+            "type": "string"
+          },
+          "uptime_seconds": {
+            "title": "Uptime Seconds",
+            "type": "number"
+          }
+        },
+        "required": [
+          "platform",
+          "machine",
+          "python",
+          "api_version",
+          "uptime_seconds",
+          "api_host",
+          "loopback_only",
+          "ai_mode",
+          "app_env"
+        ],
+        "title": "SystemInfo",
+        "type": "object"
+      },
+      "TextInput": {
+        "additionalProperties": false,
+        "description": "Typed reply \u2014 an accessible alternative to speaking.",
+        "properties": {
+          "text": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "turn_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Turn Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "text_input",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "turn_id",
+          "text"
+        ],
+        "title": "TextInput",
+        "type": "object"
+      },
+      "TranscribeResult": {
+        "properties": {
+          "audio_ms": {
+            "title": "Audio Ms",
+            "type": "integer"
+          },
+          "processing_ms": {
+            "title": "Processing Ms",
+            "type": "number"
+          },
+          "speech_detected": {
+            "title": "Speech Detected",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "audio_ms",
+          "processing_ms",
+          "speech_detected"
+        ],
+        "title": "TranscribeResult",
+        "type": "object"
+      },
+      "TranscriptEmpty": {
+        "properties": {
+          "client_turn_id": {
+            "title": "Client Turn Id",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "no_speech",
+              "too_short",
+              "unclear"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "type": {
+            "const": "transcript.empty",
+            "default": "transcript.empty",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_turn_id",
+          "reason",
+          "message"
+        ],
+        "title": "TranscriptEmpty",
+        "type": "object"
+      },
+      "TranscriptFinal": {
+        "properties": {
+          "client_turn_id": {
+            "title": "Client Turn Id",
+            "type": "string"
+          },
+          "turn": {
+            "$ref": "#/components/schemas/TurnOut"
+          },
+          "type": {
+            "const": "transcript.final",
+            "default": "transcript.final",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_turn_id",
+          "turn"
+        ],
+        "title": "TranscriptFinal",
+        "type": "object"
+      },
+      "TurnMetrics": {
+        "description": "Measured latencies for one exchange, in milliseconds.",
+        "properties": {
+          "capture_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Capture Ms"
+          },
+          "first_audio_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "End of user speech \u2192 first audio chunk sent.",
+            "title": "First Audio Ms"
+          },
+          "llm_cold_start": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Llm Cold Start"
+          },
+          "llm_first_token_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Llm First Token Ms"
+          },
+          "llm_total_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Llm Total Ms"
+          },
+          "response_id": {
+            "title": "Response Id",
+            "type": "string"
+          },
+          "stt_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Stt Ms"
+          },
+          "tts_first_chunk_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tts First Chunk Ms"
+          },
+          "type": {
+            "const": "metrics.turn",
+            "default": "metrics.turn",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "response_id"
+        ],
+        "title": "TurnMetrics",
+        "type": "object"
+      },
+      "TurnOut": {
+        "properties": {
+          "audio_duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Duration Ms"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "latency": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "voice",
+              "text",
+              "scripted"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "speech_duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speech Duration Ms"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "word_count": {
+            "title": "Word Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "sequence",
+          "role",
+          "text",
+          "status",
+          "source",
+          "word_count",
+          "created_at"
+        ],
+        "title": "TurnOut",
+        "type": "object"
+      },
+      "TurnRetry": {
+        "additionalProperties": false,
+        "description": "Retry the stage that failed (transcription, or the reply).",
+        "properties": {
+          "type": {
+            "const": "turn.retry",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "TurnRetry",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "VoiceInfo": {
+        "properties": {
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gender"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "installed": {
+            "default": true,
+            "title": "Installed",
+            "type": "boolean"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License"
+          }
+        },
+        "required": [
+          "id",
+          "display_name"
+        ],
+        "title": "VoiceInfo",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Local-first voice conversation coach. All endpoints are versioned under /api/v1.",
+    "title": "SpeakMate AI API",
+    "version": "0.1.0",
+    "x-live-protocol-version": 1
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/conversation-options": {
+      "get": {
+        "operationId": "conversation_options_api_v1_conversation_options_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationOptions"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Styles, difficulties and feedback levels for session setup",
+        "tags": [
+          "scenarios"
+        ]
+      }
+    },
+    "/api/v1/diagnostics": {
+      "get": {
+        "operationId": "diagnostics_api_v1_diagnostics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "System, storage, provider and latency report",
+        "tags": [
+          "diagnostics"
+        ]
+      }
+    },
+    "/api/v1/diagnostics/self-test/{kind}": {
+      "post": {
+        "operationId": "self_test_api_v1_diagnostics_self_test__kind__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "llm",
+                "stt",
+                "tts"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SelfTestResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run a real end-to-end check of one provider",
+        "tags": [
+          "diagnostics"
+        ]
+      }
+    },
+    "/api/v1/diagnostics/transcribe": {
+      "post": {
+        "operationId": "transcribe_test_api_v1_diagnostics_transcribe_post",
+        "requestBody": {
+          "content": {
+            "audio/wav": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscribeResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Microphone test: transcribe a short WAV recording (not stored)",
+        "tags": [
+          "diagnostics"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness check (does not contact AI providers)",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "operationId": "history_api_v1_history_get",
+        "parameters": [
+          {
+            "description": "Search titles and transcripts",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search titles and transcripts",
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "scenario_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z0-9-]{1,80}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Scenario Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z]{1,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "active",
+                    "paused",
+                    "completed",
+                    "interrupted",
+                    "failed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search and filter past sessions",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/progress": {
+      "get": {
+        "operationId": "progress_api_v1_progress_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Practice history and evidence-based trends",
+        "tags": [
+          "progress"
+        ]
+      }
+    },
+    "/api/v1/providers": {
+      "get": {
+        "operationId": "get_providers_api_v1_providers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProvidersOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Selected providers, readiness and choices",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/providers/catalog": {
+      "get": {
+        "operationId": "model_catalog_api_v1_providers_catalog_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogModel"
+                  },
+                  "title": "Response Model Catalog Api V1 Providers Catalog Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Downloadable speech models, with size, licence and install status",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/providers/health": {
+      "get": {
+        "operationId": "providers_health_api_v1_providers_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProviderStatus"
+                  },
+                  "title": "Response Providers Health Api V1 Providers Health Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Run provider health checks",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/providers/llm/models": {
+      "get": {
+        "operationId": "llm_models_api_v1_providers_llm_models_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmModelsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Language models installed in Ollama",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/providers/tts/voices": {
+      "get": {
+        "operationId": "tts_voices_api_v1_providers_tts_voices_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VoiceInfo"
+                  },
+                  "title": "Response Tts Voices Api V1 Providers Tts Voices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Voices for the selected TTS provider",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/providers/{kind}": {
+      "put": {
+        "operationId": "select_provider_api_v1_providers__kind__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "llm",
+                "stt",
+                "tts"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectProviderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComponentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Choose the provider for a component",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/providers/{kind}/consent/{provider}": {
+      "delete": {
+        "operationId": "revoke_consent_api_v1_providers__kind__consent__provider__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "llm",
+                "stt",
+                "tts"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z_]{2,40}$",
+              "title": "Provider",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw consent for a cloud provider (switches back to the local default)",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/scenarios": {
+      "get": {
+        "operationId": "list_scenarios_api_v1_scenarios_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "everyday",
+                    "workplace",
+                    "interviews",
+                    "freelancing",
+                    "english",
+                    "difficult"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "difficulty",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "beginner",
+                    "intermediate",
+                    "advanced"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Difficulty"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioCatalog"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search and filter practice scenarios",
+        "tags": [
+          "scenarios"
+        ]
+      }
+    },
+    "/api/v1/scenarios/{scenario_id}": {
+      "get": {
+        "operationId": "get_scenario_api_v1_scenarios__scenario_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z0-9-]{1,80}$",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Scenario details",
+        "tags": [
+          "scenarios"
+        ]
+      }
+    },
+    "/api/v1/sessions": {
+      "delete": {
+        "operationId": "delete_all_sessions_api_v1_sessions_delete",
+        "parameters": [
+          {
+            "description": "Must be 'delete-all'",
+            "in": "query",
+            "name": "confirm",
+            "required": true,
+            "schema": {
+              "description": "Must be 'delete-all'",
+              "title": "Confirm",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete all local history",
+        "tags": [
+          "sessions"
+        ]
+      },
+      "post": {
+        "operationId": "create_session_api_v1_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create a practice session from a scenario",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/export": {
+      "get": {
+        "operationId": "export_sessions_api_v1_sessions_export_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 500,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ids"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export sessions (transcripts, metrics, feedback) as JSON",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/{session_id}": {
+      "delete": {
+        "operationId": "delete_session_api_v1_sessions__session_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete one session",
+        "tags": [
+          "sessions"
+        ]
+      },
+      "get": {
+        "operationId": "get_session_api_v1_sessions__session_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Session with its transcript",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/{session_id}/cancel": {
+      "post": {
+        "operationId": "cancel_generation_api_v1_sessions__session_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Cancel Generation Api V1 Sessions  Session Id  Cancel Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel the reply currently being generated",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/{session_id}/end": {
+      "post": {
+        "operationId": "end_session_api_v1_sessions__session_id__end_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EndSessionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response End Session Api V1 Sessions  Session Id  End Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "End a session and start feedback generation",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/{session_id}/feedback": {
+      "get": {
+        "operationId": "get_feedback_api_v1_sessions__session_id__feedback_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackReportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Session review",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/{session_id}/feedback/items/{item_id}/rating": {
+      "put": {
+        "operationId": "rate_feedback_api_v1_sessions__session_id__feedback_items__item_id__rating_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RateFeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark a feedback item as useful or not useful",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/{session_id}/feedback/regenerate": {
+      "post": {
+        "operationId": "regenerate_feedback_api_v1_sessions__session_id__feedback_regenerate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Regenerate Feedback Api V1 Sessions  Session Id  Feedback Regenerate Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retry AI coaching for a session",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/sessions/{session_id}/turns": {
+      "get": {
+        "operationId": "get_turns_api_v1_sessions__session_id__turns_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f-]{36}$",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TurnOut"
+                  },
+                  "title": "Response Get Turns Api V1 Sessions  Session Id  Turns Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Transcript turns",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/v1/settings/credentials": {
+      "get": {
+        "operationId": "credentials_api_v1_settings_credentials_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CredentialStatus"
+                  },
+                  "title": "Response Credentials Api V1 Settings Credentials Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Which cloud credentials are configured (values are never returned)",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/v1/settings/credentials/{name}": {
+      "delete": {
+        "operationId": "delete_credential_api_v1_settings_credentials__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "enum": [
+                "ANTHROPIC_API_KEY",
+                "OPENAI_API_KEY"
+              ],
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove a credential from the macOS Keychain",
+        "tags": [
+          "settings"
+        ]
+      },
+      "put": {
+        "operationId": "set_credential_api_v1_settings_credentials__name__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "enum": [
+                "ANTHROPIC_API_KEY",
+                "OPENAI_API_KEY"
+              ],
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Store a credential in the macOS Keychain",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/v1/settings/preferences": {
+      "get": {
+        "operationId": "get_preferences_api_v1_settings_preferences_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Preferences",
+        "tags": [
+          "settings"
+        ]
+      },
+      "patch": {
+        "operationId": "update_preferences_api_v1_settings_preferences_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencesUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Preferences",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/v1/settings/privacy": {
+      "get": {
+        "operationId": "privacy_api_v1_settings_privacy_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivacyInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "What runs where, and what is stored",
+        "tags": [
+          "settings"
+        ]
+      }
+    }
+  }
+}
