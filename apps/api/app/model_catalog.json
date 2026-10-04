@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "whisper-base.en",
+      "kind": "stt",
+      "engine": "whisper_cpp",
+      "title": "Whisper base (English)",
+      "description": "Recommended default. Good accuracy for clear English speech; fast on Apple Silicon.",
+      "languages": ["en"],
+      "recommended": true,
+      "license": "MIT",
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "files": [
+        {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin",
+          "path": "whisper/ggml-base.en.bin",
+          "size_bytes": 147964211,
+          "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002"
+        }
+      ]
+    },
+    {
+      "id": "whisper-tiny.en",
+      "kind": "stt",
+      "engine": "whisper_cpp",
+      "title": "Whisper tiny (English)",
+      "description": "Smallest and fastest. Noticeably less accurate; use when memory or latency is tight.",
+      "languages": ["en"],
+      "recommended": false,
+      "license": "MIT",
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "files": [
+        {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin",
+          "path": "whisper/ggml-tiny.en.bin",
+          "size_bytes": 77704715,
+          "sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
+        }
+      ]
+    },
+    {
+      "id": "whisper-small.en",
+      "kind": "stt",
+      "engine": "whisper_cpp",
+      "title": "Whisper small (English)",
+      "description": "More accurate on accents and noisy rooms, about 3x slower than base.",
+      "languages": ["en"],
+      "recommended": false,
+      "license": "MIT",
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "files": [
+        {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en.bin",
+          "path": "whisper/ggml-small.en.bin",
+          "size_bytes": 487614201,
+          "sha256": "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d"
+        }
+      ]
+    },
+    {
+      "id": "whisper-base",
+      "kind": "stt",
+      "engine": "whisper_cpp",
+      "title": "Whisper base (multilingual)",
+      "description": "Needed for practice languages other than English. Accuracy varies by language.",
+      "languages": ["multilingual"],
+      "recommended": false,
+      "license": "MIT",
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "files": [
+        {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin",
+          "path": "whisper/ggml-base.bin",
+          "size_bytes": 147951465,
+          "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+        }
+      ]
+    },
+    {
+      "id": "piper-en_US-ljspeech-medium",
+      "kind": "tts",
+      "engine": "piper",
+      "title": "Piper · LJSpeech (US English, female)",
+      "description": "Recommended default voice. Clear, neutral delivery. Trained from scratch on a public-domain dataset.",
+      "languages": ["en-US"],
+      "recommended": true,
+      "license": "Public domain dataset (LJ Speech)",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
+          "path": "piper/en_US-ljspeech-medium.onnx",
+          "size_bytes": 63531379,
+          "md5": "109d552e9dd78d92d1169a7edd6de38d"
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json",
+          "path": "piper/en_US-ljspeech-medium.onnx.json",
+          "size_bytes": 4972,
+          "md5": "0668112b8b3ac5bb4b12c2b1a366776a"
+        }
+      ]
+    },
+    {
+      "id": "piper-en_US-norman-medium",
+      "kind": "tts",
+      "engine": "piper",
+      "title": "Piper · Norman (US English, male)",
+      "description": "Male voice trained from scratch on public-domain LibriVox recordings.",
+      "languages": ["en-US"],
+      "recommended": false,
+      "license": "Public domain dataset (LibriVox)",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/norman/medium/MODEL_CARD",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/norman/medium/en_US-norman-medium.onnx",
+          "path": "piper/en_US-norman-medium.onnx",
+          "size_bytes": 63531379,
+          "md5": "829cea515dc724d694b83b71e8083f9f"
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/norman/medium/en_US-norman-medium.onnx.json",
+          "path": "piper/en_US-norman-medium.onnx.json",
+          "size_bytes": 4968,
+          "md5": "975830d6f230f6eccf657d265de99eba"
+        }
+      ]
+    },
+    {
+      "id": "piper-en_US-kristin-medium",
+      "kind": "tts",
+      "engine": "piper",
+      "title": "Piper · Kristin (US English, female)",
+      "description": "Warm female voice trained from scratch on public-domain LibriVox recordings.",
+      "languages": ["en-US"],
+      "recommended": false,
+      "license": "Public domain dataset (LibriVox)",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/kristin/medium/MODEL_CARD",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/kristin/medium/en_US-kristin-medium.onnx",
+          "path": "piper/en_US-kristin-medium.onnx",
+          "size_bytes": 63531379,
+          "md5": "5fed42d2296baca042e2bf74785db725"
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/kristin/medium/en_US-kristin-medium.onnx.json",
+          "path": "piper/en_US-kristin-medium.onnx.json",
+          "size_bytes": 4968,
+          "md5": "70bc97d350c796c64ea5e4d08241afac"
+        }
+      ]
+    },
+    {
+      "id": "piper-en_GB-alba-medium",
+      "kind": "tts",
+      "engine": "piper",
+      "title": "Piper · Alba (British English, female)",
+      "description": "Scottish-accented voice. Dataset is CC BY 4.0, but the model was fine-tuned from the Lessac voice, whose training data has a restrictive licence. Check the licence before any non-personal use.",
+      "languages": ["en-GB"],
+      "recommended": false,
+      "license": "CC BY 4.0 dataset; fine-tuned from Lessac (restricted)",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/alba/medium/MODEL_CARD",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/alba/medium/en_GB-alba-medium.onnx",
+          "path": "piper/en_GB-alba-medium.onnx",
+          "size_bytes": 63201294,
+          "md5": "c07f313752bb3aba8061041666251654"
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/alba/medium/en_GB-alba-medium.onnx.json",
+          "path": "piper/en_GB-alba-medium.onnx.json",
+          "size_bytes": 4888,
+          "md5": "dbb6f2ede31082710665221417906e13"
+        }
+      ]
+    }
+  ]
+}
