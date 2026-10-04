@@ -1,0 +1,19 @@
+{
+  "name": "speakmate-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SpeakMate AI — local-first voice conversation coach",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @speakmate/web dev",
+    "build:web": "pnpm --filter @speakmate/web build",
+    "lint:web": "pnpm --filter @speakmate/web lint",
+    "typecheck:web": "pnpm --filter @speakmate/web typecheck",
+    "test:web": "pnpm --filter @speakmate/web test",
+    "contracts:generate": "pnpm --filter @speakmate/contracts generate",
+    "contracts:check": "pnpm --filter @speakmate/contracts check"
+  }
+}

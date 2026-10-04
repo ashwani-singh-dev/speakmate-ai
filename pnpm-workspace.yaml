@@ -1,0 +1,8 @@
+packages:
+  - "apps/web"
+  - "packages/*"
+
+# Native install scripts are not needed: next/image optimisation (sharp) is unused.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
